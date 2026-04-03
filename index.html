@@ -9,6 +9,18 @@
       content="ירון מלמד קריאת התורה בנוסח מרוקאי. שיעורים בזום או פרונטלי. תכנית אישית, תיקון טעויות, הכנה לעלייה לתורה."
     />
     <meta name="theme-color" content="#2563eb" />
+    <script>
+      (function () {
+        try {
+          var k = "teachreadbible-theme";
+          var t = localStorage.getItem(k);
+          if (t !== "warm" && t !== "azure") t = "azure";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "azure");
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,6 +46,9 @@
           <a href="#about">אודות</a>
           <a href="#how">איך זה עובד</a>
           <a href="#faq">שאלות</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">
+            מראה חום קלאסי
+          </button>
           <a class="btn btn--small" href="#contact">יצירת קשר</a>
         </nav>
       </div>
@@ -65,11 +80,28 @@
           <div class="hero__card" aria-label="כרטיס מידע">
             <div class="hero__art">
               <img
-                class="hero__artMain"
+                class="hero__artImg hero__artImg--azure"
                 src="./assets/torah-parchment-magen-david.png"
-                alt="קלף של ספר תורה עם מגן דוד"
+                alt="איור של ספר תורה עם מגן דוד"
                 loading="lazy"
+                decoding="async"
               />
+              <img
+                class="hero__artImg hero__artImg--warm"
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Sefer_Torah.JPG/960px-Sefer_Torah.JPG"
+                alt="צילום של ספר תורה"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="photo-credit" role="note">
+                צילום ספר תורה:
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Sefer_Torah.JPG"
+                  target="_blank"
+                  rel="noreferrer"
+                  >ויקישיתוף</a>
+                (CC BY-SA 3.0)
+              </p>
             </div>
 
             <div class="card">
@@ -234,6 +266,7 @@
       </div>
     </footer>
 
+    <script src="./theme.js" defer></script>
     <script>
       document.getElementById("year").textContent = String(new Date().getFullYear());
     </script>

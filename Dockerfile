@@ -6,7 +6,7 @@ WORKDIR /app
 
 RUN npm install -g serve@14.2.4
 
-COPY index.html styles.css ./
+COPY index.html styles.css theme.js ./
 COPY assets ./assets
 
 ENV NODE_ENV=production
